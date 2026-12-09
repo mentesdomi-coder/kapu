@@ -27,8 +27,8 @@
     if (el === null) return;
     e.preventDefault();
     var off = -(parseFloat(getComputedStyle(K.html).getPropertyValue('--fejlec')) || 70);
-    if (K.lenis) K.lenis.scrollTo(el, { offset: el === 0 ? 0 : off, duration: 1.6 });
-    else scrollTo({ top: el === 0 ? 0 : el.getBoundingClientRect().top + scrollY + off, behavior: K.reduced ? 'auto' : 'smooth' });
+    if (K.lenis) K.lenis.scrollTo(el, { offset: el === 0 ? 0 : off, immediate: true, force: true }); /* azonnal oda (Domi 2026-12-10) */
+    else scrollTo({ top: el === 0 ? 0 : el.getBoundingClientRect().top + scrollY + off, behavior: 'instant' });
     if (el && el.focus) { el.setAttribute('tabindex', '-1'); el.focus({ preventScroll: true }); }
     history.replaceState(null, '', id);
   });
