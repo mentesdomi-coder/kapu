@@ -5,7 +5,9 @@
   /* mobil menü: gomb + aria-expanded, Esc zár, linkre zár */
   var burger = K.$('[data-menu-gomb]'), nav = K.$('[data-menu]');
   if (burger && nav) {
-    var set = function (o) { burger.setAttribute('aria-expanded', String(o)); K.html.classList.toggle('menu-nyitva', o); if (K.lenis) o ? K.lenis.stop() : K.lenis.start(); };
+    var set = function (o) { burger.setAttribute('aria-expanded', String(o)); K.html.classList.toggle('menu-nyitva', o); if (K.lenis) o ? K.lenis.stop() : K.lenis.start();
+      /* nyitott menünél a gomb felirata „Bezárás” (Kárpáti, kopi Claude-ja észrevétele) */
+      var fel = burger.querySelector('[data-i18n]'); if (fel) { fel.setAttribute('data-i18n', o ? 'menuZar' : 'menu'); fel.innerHTML = K.t(o ? 'menuZar' : 'menu') || (o ? 'Bezárás' : 'Menü'); } };
     burger.addEventListener('click', function () { set(burger.getAttribute('aria-expanded') !== 'true'); });
     nav.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
     addEventListener('keydown', function (e) { if (e.key === 'Escape' && burger.getAttribute('aria-expanded') === 'true') { set(false); burger.focus(); } });

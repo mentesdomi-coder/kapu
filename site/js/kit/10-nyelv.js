@@ -5,6 +5,7 @@
   var K = window.KIT, T = window.SZOVEG || {}, langs = K.cfg.nyelvek || ['hu'];
   var key = (K.cfg.rovid || 'oldal') + '-lang', hu = {}, subs = [];
   K.$$('[data-i18n]').forEach(function (el) { hu[el.getAttribute('data-i18n')] = el.innerHTML; });
+  if (!('menuZar' in hu)) hu.menuZar = 'Bezárás';
   K.$$('[data-i18n-attr]').forEach(function (el) {
     el.getAttribute('data-i18n-attr').split(',').forEach(function (p) { var a = p.split(':'); hu[a[1]] = el.getAttribute(a[0]); });
   });
